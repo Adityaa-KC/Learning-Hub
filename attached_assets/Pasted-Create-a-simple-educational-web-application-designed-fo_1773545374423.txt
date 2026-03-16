@@ -1,0 +1,112 @@
+Create a simple educational web application designed for a cybersecurity "Bug Hunt" competition.
+
+The purpose of this website is NOT production use. It must intentionally contain multiple beginner-to-intermediate security vulnerabilities and coding mistakes so that students can discover them during a controlled bug hunting event.
+
+TECH STACK
+Use simple technologies so the code is easy to inspect and modify:
+- HTML
+- CSS
+- JavaScript
+- Optional lightweight backend using Node.js + Express (or simple static simulation if backend is unavailable)
+
+PROJECT STRUCTURE
+Generate a clean repository structure like this:
+
+/bug-hunt-site
+  /public
+    index.html
+    login.html
+    register.html
+    products.html
+    contact.html
+    admin.html
+    /css
+        styles.css
+    /js
+        script.js
+    /images
+        campus.jpg
+  server.js
+  package.json
+  README.md
+
+WEBSITE DESCRIPTION
+The website represents a fictional "Campus Tech Store" where students can log in, browse products, and contact support.
+
+PAGES REQUIRED
+
+1. Home Page (index.html)
+- Navigation bar
+- Welcome message
+- Product highlights
+- Hidden HTML comment containing a flag like:
+  FLAG{hidden_comment_bug}
+
+2. Login Page (login.html)
+- Simple login form
+- Intentionally insecure login logic
+- Allow SQL injection example like:
+  ' OR '1'='1
+- Add hint in page source.
+
+3. Register Page (register.html)
+- User registration form
+- Weak input validation (e.g., phone number accepts any value)
+- Client-side validation only (no backend validation).
+
+4. Products Page (products.html)
+- List of 3–5 dummy products
+- Include hidden discount code inside CSS comment:
+  /* FLAG{discount_css_bug} */
+
+5. Contact Page (contact.html)
+- Contact form
+- JavaScript console message containing hidden flag:
+  console.log("FLAG{console_discovery}");
+
+6. Admin Page (admin.html)
+- Admin dashboard
+- Page accessible without authentication (broken access control)
+- Display "Admin Panel".
+
+INTENTIONAL BUGS TO INCLUDE
+Add at least 15 vulnerabilities across the site.
+
+Examples:
+- Hidden HTML comments containing flags
+- Console messages with flags
+- Weak form validation
+- Hardcoded API keys in JavaScript
+- Hidden directories or pages
+- Broken authentication logic
+- Exposed password variables in code
+- Metadata inside images containing a hidden flag
+- Hidden links in page source
+- Exposed JavaScript variables
+- Cookie-based authentication without verification
+- Client-side only authentication check
+
+FLAG FORMAT
+All hidden clues should follow this format:
+
+FLAG{bug_name_here}
+
+Example:
+FLAG{console_bug}
+FLAG{admin_access}
+FLAG{hidden_comment}
+
+CODE STYLE REQUIREMENTS
+- Keep code simple and readable
+- Comment sections explaining where vulnerabilities are placed
+- Avoid complex frameworks
+- Ensure the website runs locally without external dependencies.
+
+README FILE
+Include a README explaining:
+- How to run the site locally
+- List of pages
+- Explanation that vulnerabilities are intentionally included for educational purposes.
+
+OUTPUT FORMAT
+Generate the complete project structure with all files and code so it can be copied directly into a GitHub repository and run locally.

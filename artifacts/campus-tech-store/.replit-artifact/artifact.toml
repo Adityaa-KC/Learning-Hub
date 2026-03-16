@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Campus Tech Store - Bug Hunt"
+version = "1.0.0"
+id = "artifacts/campus-tech-store"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 21272
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/campus-tech-store run dev"
+
+[services.env]
+PORT = "21272"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/campus-tech-store", "run", "build"]
+publicDir = "artifacts/campus-tech-store/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
